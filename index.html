@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101625">
+  <meta name="description" content="AD371 FinOps calculator for an AWS multi-tier workload with cost drivers and architectural optimizations.">
+  <title>FinOps Lab — Cost Optimization Calculator</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="FinOps Lab homepage"><span class="brand-mark">F</span><span>FinOps <b>Lab</b></span></a>
+      <div class="mast-tags"><span>AWS · us-east-1</span><span>730 hours / month</span><span>USD estimates</span></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div><p class="eyebrow">AD371 · WEEK 09 / COST MODELING</p>
+        <h1>Make every cloud<br><em>dollar count.</em></h1>
+        <p class="hero-note">Explore a realistic AWS workload, turn on architectural improvements, and see where the money goes. Estimates only—not a live AWS bill or price quote.</p></div>
+        <div class="hero-stat"><span>BASELINE WORKLOAD</span><strong>4 × EC2</strong><p>Multi-AZ PostgreSQL · 2 NAT gateways · 5 TB S3</p><small>2 AZs retained for resilience</small></div>
+      </section>
+      <section class="metrics" aria-label="Cost summary">
+        <div class="metric"><span>BASELINE / MO</span><strong id="baseline">—</strong><small>On-demand configuration</small></div>
+        <div class="metric active"><span>OPTIMIZED / MO</span><strong id="optimized">—</strong><small id="monthlyAmount">—</small></div>
+        <div class="metric"><span>MONTHLY SAVINGS</span><strong id="savings">—</strong><small id="savingsStatus">Modeled monthly reduction</small></div>
+        <div class="metric"><span>CHANGE</span><strong id="percent">—</strong><small>Against unchanged baseline</small></div>
+      </section>
+      <div class="main-grid">
+        <section class="panel setup" aria-labelledby="scenarioTitle">
+          <div class="panel-title"><div><span class="eyebrow">01 / SCENARIO</span><h2 id="scenarioTitle">Your workload</h2></div><button id="reset" type="button">↺ Reset to baseline</button></div>
+          <p class="panel-note">Change an input; every number updates automatically. Negative values are treated as zero.</p>
+          <div id="workloadFields" class="input-grid"></div>
+          <div class="section-rule"></div>
+          <div class="panel-title"><div><span class="eyebrow">02 / OPTIMIZE</span><h2>Architecture levers</h2></div><span class="mini-tag">ON / OFF</span></div>
+          <div id="levers" class="levers"></div>
+          <p class="subtle">Discounts, eligible traffic shares, and object access patterns are assumptions, not promises of savings. See README for the exact formula and trade-offs.</p>
+        </section>
+        <section class="results">
+          <article class="panel comparison"><span class="eyebrow">03 / COMPARISON</span><h2>Before vs. after</h2><p class="panel-note">Estimated monthly AWS infrastructure spend</p>
+            <div class="bar-section"><div class="bar-top"><span>Baseline</span><b id="barBaseValue">—</b></div><div class="bar-track"><div class="bar-fill baseline" id="baseBar"></div></div></div>
+            <div class="bar-section"><div class="bar-top"><span>Optimized</span><b id="barOptValue">—</b></div><div class="bar-track"><div class="bar-fill optimized" id="optBar"></div></div></div>
+            <div class="unit-grid"><div><span>COST / 10K REQUESTS</span><strong id="per10kBaseline">—</strong><small>Before</small></div><div><span>COST / 10K REQUESTS</span><strong id="per10kOptimized">—</strong><small>After</small></div><div><span>COST / DAILY USER</span><strong id="perUser">—</strong><small>After</small></div></div>
+          </article>
+          <article class="panel category-panel"><span class="eyebrow">04 / COST DRIVERS</span><h2>Where it adds up</h2><div id="categoryBreakdown" class="categories"></div></article>
+          <article class="panel warning"><span class="eyebrow">A NOTE ON SAFETY</span><h2>Don't optimize away reliability.</h2><p>The production database stays Multi-AZ and we keep two NAT gateways. Right-sizing needs peak-load tests. A Savings Plan requires a commitment; S3 tiering needs access-pattern review. No stateful Spot database and no imaginary free CDN.</p></article>
+        </section>
+      </div>
+      <section class="panel table-panel"><div class="panel-title"><div><span class="eyebrow">05 / BILL OF MATERIALS</span><h2>Monthly line items</h2></div><span class="mini-tag">USD / MONTH</span></div><div class="table-scroll"><table><thead><tr><th scope="col">Component</th><th scope="col">Baseline</th><th scope="col">Optimized</th><th scope="col">Difference</th></tr></thead><tbody id="breakdown"></tbody></table></div><p class="subtle" id="assumptions"></p></section>
+      <footer><span>FinOps Lab · AD371 student model</span><span>Local formulas · No account access · No AWS deployment</span></footer>
+    </main>
+  </div>
+</body>
+</html>
